@@ -24,6 +24,11 @@
     gap: var(--space-2);
 }
 
+/* Dropdown Container */
+.dropdown-container {
+    position: relative;
+}
+
 .mode-dropdown,
 .next-days-btn {
     display: flex;
@@ -37,12 +42,67 @@
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: all var(--transition-fast);
+    outline: none;
 }
 
 .mode-dropdown:hover,
 .next-days-btn:hover {
     background: var(--gray-100);
     color: var(--text-primary);
+}
+
+.next-days-btn.active {
+    background: var(--primary-50);
+    color: var(--primary-600);
+    border-color: var(--primary-200);
+}
+
+/* Dropdown Menu */
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99;
+}
+
+.mode-dropdown-menu {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    background: var(--bg-primary);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    min-width: 160px;
+    overflow: hidden;
+    animation: slideUp var(--transition-fast);
+}
+
+.dropdown-option {
+    display: block;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-option:hover {
+    background: var(--gray-50);
+    color: var(--text-primary);
+}
+
+.dropdown-option.active {
+    background: var(--primary-50);
+    color: var(--primary-600);
+    font-weight: 500;
 }
 
 /* Hourly Icons */
@@ -74,6 +134,18 @@
 /* Chart Container */
 .chart-container {
     margin: var(--space-4) 0;
+}
+
+.chart-container svg,
+.chart-container svg:focus,
+.chart-container *:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.recharts-wrapper,
+.recharts-surface {
+    outline: none !important;
 }
 
 /* Tooltip */
@@ -115,6 +187,103 @@
     color: var(--text-muted);
 }
 
+/* Weekly Forecast */
+.weekly-forecast {
+    animation: slideUp var(--transition-fast);
+}
+
+.weekly-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.weekly-header h4 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.close-weekly {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+}
+
+.close-weekly:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+.weekly-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.weekly-day {
+    display: grid;
+    grid-template-columns: 80px 40px 50px 50px 1fr;
+    align-items: center;
+    padding: var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    gap: var(--space-3);
+}
+
+.day-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.day-icon {
+    font-size: var(--font-size-lg);
+    text-align: center;
+}
+
+.day-temp-high {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.day-temp-low {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-align: right;
+}
+
+.day-rain {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.rain-bar {
+    height: 6px;
+    background: var(--primary-400);
+    border-radius: var(--radius-full);
+    min-width: 4px;
+    max-width: 60px;
+}
+
+.day-rain span {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    min-width: 32px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .forecast-header {
@@ -132,5 +301,15 @@
     .hour-icon-item,
     .hour-pop-item {
         min-width: 60px;
+    }
+
+    .weekly-day {
+        grid-template-columns: 60px 32px 40px 40px 1fr;
+        gap: var(--space-2);
+        padding: var(--space-2);
+    }
+
+    .day-name {
+        font-size: var(--font-size-xs);
     }
 }

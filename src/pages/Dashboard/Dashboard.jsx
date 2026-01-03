@@ -126,6 +126,7 @@ const Dashboard = () => {
                             <section className="forecast-section animate-fade-in">
                                 <HourlyForecast
                                     hourlyData={weatherData.hourly || []}
+                                    dailyData={weatherData.daily || []}
                                 />
                             </section>
 
