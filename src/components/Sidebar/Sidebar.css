@@ -1,0 +1,216 @@
+/**
+ * Sidebar Styles
+ */
+
+.sidebar {
+    width: 320px;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--bg-sidebar);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top Controls */
+.sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+}
+
+.sidebar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    backdrop-filter: blur(4px);
+}
+
+.sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.plus-icon {
+    font-size: 20px;
+    color: var(--gray-700);
+    font-weight: 300;
+}
+
+.unit-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    background: rgba(255, 255, 255, 0.3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(4px);
+}
+
+.unit {
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.unit.active {
+    color: var(--gray-900);
+    font-weight: 600;
+}
+
+.unit-divider {
+    color: var(--gray-400);
+}
+
+/* Location Info */
+.location-info {
+    margin-bottom: var(--space-4);
+}
+
+.location-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--primary-800);
+    font-weight: 500;
+    margin-bottom: var(--space-2);
+}
+
+.sun-times {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.sun-time {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--gray-600);
+}
+
+/* Illustration */
+.illustration-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    margin: var(--space-4) 0;
+}
+
+/* Temperature Section */
+.temperature-section {
+    text-align: center;
+    margin-bottom: var(--space-4);
+}
+
+.temp-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    transition: all var(--transition-fast);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    color: var(--gray-800);
+}
+
+.temp-display {
+    position: relative;
+}
+
+.temp-value {
+    font-size: 5rem;
+    font-weight: 200;
+    color: var(--gray-800);
+    line-height: 1;
+    letter-spacing: -4px;
+}
+
+.temp-degree {
+    font-size: 2.5rem;
+    font-weight: 300;
+    vertical-align: super;
+    margin-left: -8px;
+}
+
+.temp-loading {
+    font-size: 5rem;
+    font-weight: 200;
+    color: var(--gray-500);
+    line-height: 1;
+}
+
+/* Weather Condition */
+.weather-condition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.condition-emoji {
+    font-size: var(--font-size-lg);
+}
+
+.condition-text {
+    font-size: var(--font-size-base);
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+/* Date Display */
+.date-display {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+        padding: var(--space-4);
+    }
+
+    .illustration-wrapper {
+        min-height: 150px;
+    }
+
+    .temp-value {
+        font-size: 4rem;
+    }
+}
