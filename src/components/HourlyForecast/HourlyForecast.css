@@ -1,0 +1,136 @@
+/**
+ * HourlyForecast Styles
+ */
+
+.hourly-forecast {
+    padding: var(--space-5);
+}
+
+.forecast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-5);
+}
+
+.forecast-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.forecast-controls {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.mode-dropdown,
+.next-days-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.mode-dropdown:hover,
+.next-days-btn:hover {
+    background: var(--gray-100);
+    color: var(--text-primary);
+}
+
+/* Hourly Icons */
+.hourly-icons {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.hour-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 50px;
+}
+
+.hour-icon {
+    font-size: var(--font-size-xl);
+}
+
+.hour-temp {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Chart Container */
+.chart-container {
+    margin: var(--space-4) 0;
+}
+
+/* Tooltip */
+.chart-tooltip {
+    background: var(--bg-primary);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    box-shadow: var(--shadow-md);
+}
+
+.tooltip-temp {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.tooltip-pop {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+/* Precipitation Row */
+.hourly-precipitation {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--space-2);
+    border-top: 1px solid var(--gray-100);
+    padding-top: var(--space-3);
+}
+
+.hour-pop-item {
+    min-width: 50px;
+    text-align: center;
+}
+
+.hour-pop {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .forecast-header {
+        flex-direction: column;
+        gap: var(--space-3);
+        align-items: flex-start;
+    }
+
+    .hourly-icons,
+    .hourly-precipitation {
+        overflow-x: auto;
+        padding-bottom: var(--space-2);
+    }
+
+    .hour-icon-item,
+    .hour-pop-item {
+        min-width: 60px;
+    }
+}

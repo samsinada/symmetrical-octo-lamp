@@ -1,0 +1,80 @@
+/**
+ * Signup Page Additional Styles
+ */
+
+/* Password Strength */
+.password-strength {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.strength-bar {
+    display: flex;
+    gap: var(--space-1);
+    flex: 1;
+}
+
+.strength-segment {
+    height: 4px;
+    flex: 1;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    transition: background var(--transition-fast);
+}
+
+.strength-segment.active-1 {
+    background: #ef4444;
+}
+
+.strength-segment.active-2 {
+    background: #f59e0b;
+}
+
+.strength-segment.active-3 {
+    background: #22c55e;
+}
+
+.strength-segment.active-4 {
+    background: #10b981;
+}
+
+.strength-label {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    min-width: 50px;
+}
+
+.strength-1 {
+    color: #ef4444;
+}
+
+.strength-2 {
+    color: #f59e0b;
+}
+
+.strength-3 {
+    color: #22c55e;
+}
+
+.strength-4 {
+    color: #10b981;
+}
+
+/* Password Match Icon */
+.password-match {
+    position: absolute;
+    right: 42px;
+    color: #22c55e;
+}
+
+/* Checkbox with links */
+.checkbox-label a {
+    color: var(--primary-600);
+    text-decoration: none;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+}
